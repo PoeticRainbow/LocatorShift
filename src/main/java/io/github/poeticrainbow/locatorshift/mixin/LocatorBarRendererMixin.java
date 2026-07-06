@@ -5,16 +5,16 @@ import io.github.poeticrainbow.locatorshift.ShiftedLocatorBar;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.contextualbar.ContextualBarRenderer;
-import net.minecraft.client.gui.contextualbar.LocatorBarRenderer;
+import net.minecraft.client.gui.contextualbar.ContextualBar;
+import net.minecraft.client.gui.contextualbar.LocatorBar;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(LocatorBarRenderer.class)
-public abstract class LocatorBarRendererMixin implements ContextualBarRenderer {
+@Mixin(LocatorBar.class)
+public abstract class LocatorBarRendererMixin implements ContextualBar {
     @Unique
     private static final Minecraft client = Minecraft.getInstance();
 

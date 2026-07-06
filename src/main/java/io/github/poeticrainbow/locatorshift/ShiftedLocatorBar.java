@@ -5,7 +5,7 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.PlayerFaceExtractor;
-import net.minecraft.client.gui.contextualbar.LocatorBarRenderer;
+import net.minecraft.client.gui.contextualbar.LocatorBar;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
@@ -18,7 +18,7 @@ import java.util.UUID;
 
 import static io.github.poeticrainbow.locatorshift.LocatorShiftConfig.*;
 
-public class ShiftedLocatorBar extends LocatorBarRenderer {
+public class ShiftedLocatorBar extends LocatorBar {
     public static final Minecraft client = Minecraft.getInstance();
 
     public ShiftedLocatorBar(Minecraft client) {
@@ -51,7 +51,7 @@ public class ShiftedLocatorBar extends LocatorBarRenderer {
             if (entry.isEmpty()) return;
             var skin = entry.get().getSkin();
 
-            double relativeYaw = waypoint.yawAngleToCamera(client.level, client.gameRenderer.getMainCamera(), entity -> 0f);
+            double relativeYaw = waypoint.yawAngleToCamera(client.level, client.gameRenderer.mainCamera(), entity -> 0f);
             if (relativeYaw < -61.0d || relativeYaw > 61.0d) return;
             int leftEdge = Mth.ceil((float) (context.guiWidth() - 9) / 2.0F);
             int xOffset = (int) (relativeYaw * 173.0d / 2.0d / 60.0d);
