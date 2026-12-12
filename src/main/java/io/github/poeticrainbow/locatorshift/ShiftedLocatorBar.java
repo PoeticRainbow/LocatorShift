@@ -26,13 +26,13 @@ public class ShiftedLocatorBar extends LocatorBar {
     }
 
     @Override
-    public void extractBackground(@NonNull GuiGraphicsExtractor graphics, @NonNull DeltaTracker deltaTracker) {
-        if (isVisible()) super.extractBackground(graphics, deltaTracker);
+    public void extractBackground(@NonNull GuiGraphicsExtractor graphics) {
+        if (isVisible()) super.extractBackground(graphics);
     }
 
     @Override
-    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics, @NonNull DeltaTracker deltaTracker) {
-        if (isVisible()) super.extractRenderState(graphics, deltaTracker);
+    public void extractRenderState(@NonNull GuiGraphicsExtractor graphics) {
+        if (isVisible()) super.extractRenderState(graphics);
     }
 
     @Override

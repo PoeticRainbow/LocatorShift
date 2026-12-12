@@ -29,7 +29,7 @@ public class LocatorShift implements ModInitializer, ClientModInitializer {
 
     @Override
     public void onInitialize() {
-        MidnightConfig.init(MOD_ID, LocatorShiftConfig.class);
+        MidnightConfig.register(MOD_ID, LocatorShiftConfig.class);
     }
 
     @Override

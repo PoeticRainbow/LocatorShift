@@ -19,19 +19,19 @@ public abstract class LocatorBarRendererMixin implements ContextualBar {
     private static final Minecraft client = Minecraft.getInstance();
 
     @Inject(method = "extractBackground", at = @At("HEAD"), cancellable = true)
-    private void locatorshift$toggle_locator_bar_visibility(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    private void locatorshift$toggle_locator_bar_visibility(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         // Cancel rendering when not visible
         if (!shouldRender()) ci.cancel();
     }
 
     @Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
-    private void locatorshift$toggle_locator_bar_addon_visibility(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    private void locatorshift$toggle_locator_bar_addon_visibility(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         // Cancel rendering when not visible
         if (!shouldRender()) ci.cancel();
     }
 
     @Inject(method = "extractRenderState", at = @At("TAIL"))
-    private void locatorshift$render_player_heads(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    private void locatorshift$render_player_heads(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         if (!LocatorShiftConfig.renderPlayerHeads) return;
         if (client.player == null) return;
         var camera = client.getCameraEntity();
