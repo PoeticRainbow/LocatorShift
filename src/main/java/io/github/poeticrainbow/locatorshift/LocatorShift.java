@@ -22,7 +22,7 @@ public class LocatorShift implements ModInitializer, ClientModInitializer {
     public static final KeyMapping TOGGLE_LOCATOR_BAR = KeyMappingHelper.registerKeyMapping(
         new KeyMapping(
             "key.locatorshift.toggle_locator_bar",
-            InputConstants.Type.KEYSYM,
+            InputConstants.Type.KEYBOARD,
             InputConstants.KEY_F10,
             CATEGORY
         ));
